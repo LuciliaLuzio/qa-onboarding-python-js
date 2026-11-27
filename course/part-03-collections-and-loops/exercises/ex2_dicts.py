@@ -59,7 +59,18 @@ example = {
     "assignee_id": None,
 }
 
+example_list = [{
+    "id": 1,
+    "title": "Login fails",
+    "status": "open",
+    "priority": "critical",
+    "assignee_id": None,
+},
+{"id": 1, "title": "Login fails", "assignee_id": None},
+        {"id": 2, "title": "Typo on the home page", "assignee_id": 3}
+]
+
 
 print(ticket_summary(example))
-print(unassigned_titles([example]))
+print(unassigned_titles(example_list))
 print(assign(example, 3))
