@@ -25,13 +25,35 @@ titles_by_priority(tickets)
 
 def count_by_status(tickets):
     # TODO: replace the line below. Start with an empty dict.
-    return None
+    counts = {}
+
+    for ticket in tickets:
+        status = ticket['status']
+        if status in counts:
+            counts[status] = counts[status] + 1
+        else:
+            counts[status] = 1
+
+    return counts
 
 
 def titles_by_priority(tickets):
     # TODO: replace the line below. The value for each key is a list you append to
     # (pattern 4 in the lesson).
-    return None
+    title_group = {}
+
+    for ticket in tickets:
+        priority = ticket['priority']
+        title = ticket['title']
+
+        if priority in title_group:
+            title_group[priority].append(title)
+        else:
+           title_list = []
+           title_list.append(title)
+           title_group[priority] = title_list      
+    
+    return title_group
 
 
 # Try your functions.
@@ -40,5 +62,5 @@ examples = [
     {"title": "B", "status": "closed", "priority": "high"},
     {"title": "C", "status": "open", "priority": "high"},
 ]
-print(count_by_status(examples))
+#print(count_by_status(examples))
 print(titles_by_priority(examples))
