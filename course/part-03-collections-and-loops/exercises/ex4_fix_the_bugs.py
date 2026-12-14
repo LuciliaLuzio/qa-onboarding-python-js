@@ -30,10 +30,11 @@ def assignee_of(ticket):
     assignee_of({"id": 2})                       ->  "Unassigned"
     """
 
-    if "assignee" in ticket:
-        return ticket['assignee']
-    else:
-        return "Unassigned"
+    #if "assignee" in ticket:
+     #   return ticket['assignee']
+    #else:
+        #return "Unassigned"
+    return ticket.get("assignee", "Unassigned")
 
 
 def total_duration(durations):
