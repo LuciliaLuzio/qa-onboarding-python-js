@@ -39,7 +39,6 @@ from pathlib import Path
 
 
 def count_levels(lines):
-    # TODO: replace the line below
     level = {}
     for line in lines:
         if line.strip() == "":
@@ -54,10 +53,9 @@ def count_levels(lines):
 
 
 def count_error_types(lines):
-    # TODO: replace the line below
     error_types = {}
 
-    for line in sorted(lines):
+    for line in lines:
         if line.strip() == "":
             continue
         parts = line.split(" | ")
@@ -67,8 +65,7 @@ def count_error_types(lines):
             else:
                 error_types[parts[2]] = 1
 
-    for types in sorted(error_types):
-       print(f"{types}: {error_types[types]}")
+    return error_types
 
 
 
@@ -79,6 +76,7 @@ lines = log_path.read_text().splitlines()
 
 print(f"Read {len(lines)} lines")
 print(count_levels(lines))
-count_error_types(lines)
-# TODO: call count_error_types(lines) and print each error type with its count,
-# in alphabetical order, in the form  DiskError: 3
+error_types = count_error_types(lines)
+
+for types in sorted(error_types):
+    print(f"{types}: {error_types[types]}")
