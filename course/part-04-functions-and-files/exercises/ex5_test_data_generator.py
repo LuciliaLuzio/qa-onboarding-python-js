@@ -42,7 +42,6 @@ from part4_tools import make_title, pick_priority
 OUTPUT_FOLDER = Path(__file__).parent / "output"
 
 
-# TODO: write write_json, write_csv and main
 def generate_tickets(count):
     tickets = []
     for number in range(1, count + 1):
@@ -63,8 +62,6 @@ def main(folder=OUTPUT_FOLDER):
 
     write_json(generate_tickets(20), folder / "tickets_ex5.json")
 
-
-# TODO: call main() only when this file is run directly
 
 if __name__ == "__main__":
     main()
