@@ -21,15 +21,36 @@ priority_counts(count)
     priority_counts(2)  ->  {"low": 1, "medium": 1}
 """
 
-# TODO: import from part4_tools
+import part4_tools
 
 
-# TODO: write make_titles, is_known_priority and priority_counts
+def make_titles(count):
+    titles = []
+    for number in range(1, count + 1):
+        titles.append(part4_tools.make_title(number))
+
+    return titles
+
+
+def is_known_priority(priority):
+
+    return priority.lower() in part4_tools.PRIORITIES
+
+
+def priority_counts(count):
+    priorities = {}
+    for number in range(1, count + 1):
+        priority = part4_tools.pick_priority(number)
+        if priority in priorities:
+            priorities[priority] = priorities[priority] + 1
+        else:
+            priorities[priority] = 1
+    return priorities
 
 
 # When your functions exist, remove the "# " from the start of the lines below and run
 # this file. They run only when you run the file, not when the checks import it.
-# if __name__ == "__main__":
-#     print(make_titles(3))
-#     print(is_known_priority("urgent"))
-#     print(priority_counts(6))
+if __name__ == "__main__":
+    print(make_titles(6))
+    print(is_known_priority("Low"))
+    print(priority_counts(6))
