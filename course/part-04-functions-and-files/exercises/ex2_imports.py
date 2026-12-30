@@ -34,10 +34,7 @@ def make_titles(count):
 
 def is_known_priority(priority):
 
-    if priority.lower() in part4_tools.PRIORITIES:
-        return True
-    else:
-        return False
+    return priority.lower() in part4_tools.PRIORITIES
 
 
 def priority_counts(count):

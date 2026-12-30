@@ -45,11 +45,22 @@ OUTPUT_FOLDER = Path(__file__).parent / "output"
 def generate_tickets(count):
     tickets = []
     for number in range(1, count + 1):
-        ticket = {"project_id": number}
+        if number % 2 == 0:
+            ticket = {"project_id": 2}
+        elif number % 2 == 1:
+            ticket = {"project_id": 1}
         ticket["title"] = make_title(number)
         ticket["priority"] = pick_priority(number)
         tickets.append(ticket)
     return tickets
+
+
+def write_csv(tickets, path):
+
+    with open(path, "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=["project_id", "title", "priority"])
+        writer.writeheader()
+        writer.writerows(tickets)
 
 
 def write_json(tickets, path):
@@ -61,6 +72,7 @@ def main(folder=OUTPUT_FOLDER):
     folder.mkdir(exist_ok=True)
 
     write_json(generate_tickets(20), folder / "tickets_ex5.json")
+    write_csv(generate_tickets(20), folder / "tickets_ex5.csv")
 
 
 if __name__ == "__main__":
